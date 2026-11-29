@@ -110,3 +110,15 @@ Each section supports Deep Dive (full `article-card`) and Brief (`brief-card`) f
 - Mutation APIs (POST/PATCH/DELETE) require `X-API-Key` header; GET endpoints are public
 - Frontend is vanilla JS served by Go templates, not a separate build step
 - Article URLs use relative paths with year/month nesting (e.g., `/chemistry-times/static/articles/2026/03/chemistry-times-20260319.html`)
+
+## 權限不放環境變數
+
+- 「誰可以做什麼」一律由資料或角色權限決定，例如後台的管理員角色、帳號上的權限欄位。不准用環境變數決定，像在環境變數放使用者 ID、email、管理員名單、核可人名單，都算違規。
+- 功能開關（例如 dry_run、`*_ENABLED`）、金鑰、連線設定不算權限，不受這條限制。
+- 用一把共用 token 代表管理員或操作者身分的寫法，要在 PR 內文標出來，交審查者判斷。
+- 預設不允許。只有先天受限、暫時做不到資料權限的專案可以先這樣做，而且 PR 內文要寫明：為什麼做不到、影響哪些權限、之後改成資料或角色權限的計畫和時間點。沒寫就退回。
+- 審查看到違規一律退回。
+
+## 審查清單
+
+- [ ] 沒有用環境變數決定誰可以做什麼（使用者 ID、email、管理員或核可人名單）；權限來自資料或角色。例外要有 PR 內文的理由和收尾計畫，沒有就退回。共用 token 當管理員或操作者身分要標出來。
